@@ -126,6 +126,7 @@ loan-approval-api/
 Disarankan Python 3.10 sampai 3.12 (sesuai panduan kursus).
 
 ```bash
+git clone https://github.com/rtasriandi12/loan-approval-api.git
 cd loan-approval-api
 python -m venv .venv
 
@@ -143,7 +144,8 @@ pip install -r requirements.txt
 
 ## Menjalankan
 
-1. **Latih model** (lewati jika `model/loan_model.pkl` sudah ada):
+1. **Latih model** (opsional; model hasil training sudah tersedia di `model/loan_model.pkl`.
+   Untuk melatih ulang, unduh dulu dataset ke folder `data/`, lihat [`data/README.md`](data/README.md)):
    ```bash
    python train.py
    ```
@@ -285,16 +287,10 @@ GROUP BY prediction;
 | Port 8000 sudah dipakai | `uvicorn app:app --reload --port 8001`, lalu ubah alamat API di sidebar Streamlit. |
 | Penjelasan selalu `fallback` | Cek isi `.env` dan pesan di `llm_note`. Jika model tidak tersedia, ganti `GEMINI_MODEL`. |
 
-## Publikasi ke GitHub
+## Source code
 
-```bash
-git init
-git add .
-git commit -m "Loan Approval Predictor API"
-git branch -M main
-git remote add origin https://github.com/<username-anda>/loan-approval-api.git
-git push -u origin main
-```
+Repository: <https://github.com/rtasriandi12/loan-approval-api>
 
-Pastikan `model/loan_model.pkl` dan `model/metrics.json` ikut ter-commit. File `.env`,
-database, log, dan dataset CSV otomatis tidak ikut (lihat `.gitignore`).
+File `.env` (API key), database, log, dan dataset CSV sengaja tidak ikut di-commit
+(lihat `.gitignore`). Model hasil training (`model/loan_model.pkl` dan `model/metrics.json`)
+ikut di-commit agar API bisa langsung dijalankan tanpa training ulang.
