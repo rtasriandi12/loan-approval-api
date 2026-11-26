@@ -1,0 +1,21 @@
+# Lingkungan Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Rahasia: API key Gemini
+.env
+.streamlit/secrets.toml
+
+# Dibuat otomatis saat aplikasi berjalan
+predictions.db
+logs/
+
+# Dataset Kaggle (lisensi "Unknown", unduh sendiri - lihat data/README.md)
+data/*.csv
+
+# Lain-lain
+.DS_Store
+.idea/
+.vscode/

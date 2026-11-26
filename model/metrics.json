@@ -1,0 +1,268 @@
+{
+  "model_name": "Logistic Regression",
+  "model_version": "logistic-regression-20261126-2024",
+  "trained_at": "2026-11-26T20:24:20+07:00",
+  "dataset_file": "train_u6lujuX_CVtuZ9i.csv",
+  "dataset": {
+    "rows": 614,
+    "columns": 13,
+    "missing_values": {
+      "Gender": 13,
+      "Married": 3,
+      "Dependents": 15,
+      "Self_Employed": 32,
+      "LoanAmount": 22,
+      "Loan_Amount_Term": 14,
+      "Credit_History": 50
+    },
+    "class_distribution": {
+      "Y": 422,
+      "N": 192
+    }
+  },
+  "features_used": [
+    "Married",
+    "Dependents",
+    "Education",
+    "Self_Employed",
+    "ApplicantIncome",
+    "CoapplicantIncome",
+    "LoanAmount",
+    "Loan_Amount_Term",
+    "Credit_History",
+    "Property_Area"
+  ],
+  "excluded_columns": [
+    "Loan_ID",
+    "Gender"
+  ],
+  "threshold": 0.5,
+  "selection_metric": "f1_macro",
+  "split": {
+    "train_rows": 491,
+    "test_rows": 123,
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "cv_results": {
+    "Logistic Regression": {
+      "accuracy": {
+        "mean": 0.7983,
+        "std": 0.0457
+      },
+      "f1_macro": {
+        "mean": 0.7092,
+        "std": 0.0797
+      },
+      "roc_auc": {
+        "mean": 0.734,
+        "std": 0.0835
+      }
+    },
+    "Logistic Regression (balanced)": {
+      "accuracy": {
+        "mean": 0.729,
+        "std": 0.0645
+      },
+      "f1_macro": {
+        "mean": 0.6692,
+        "std": 0.0746
+      },
+      "roc_auc": {
+        "mean": 0.7327,
+        "std": 0.0835
+      }
+    },
+    "Random Forest": {
+      "accuracy": {
+        "mean": 0.7983,
+        "std": 0.0457
+      },
+      "f1_macro": {
+        "mean": 0.7074,
+        "std": 0.0796
+      },
+      "roc_auc": {
+        "mean": 0.7356,
+        "std": 0.0753
+      }
+    },
+    "Gradient Boosting": {
+      "accuracy": {
+        "mean": 0.7881,
+        "std": 0.0393
+      },
+      "f1_macro": {
+        "mean": 0.7046,
+        "std": 0.0741
+      },
+      "roc_auc": {
+        "mean": 0.7306,
+        "std": 0.062
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.8537,
+    "f1_macro": 0.8016,
+    "roc_auc": 0.8715,
+    "per_class": {
+      "Ditolak (N)": {
+        "precision": 0.9545,
+        "recall": 0.5526,
+        "f1": 0.7,
+        "support": 38
+      },
+      "Disetujui (Y)": {
+        "precision": 0.8317,
+        "recall": 0.9882,
+        "f1": 0.9032,
+        "support": 85
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Ditolak (N)",
+        "Disetujui (Y)"
+      ],
+      "matrix": [
+        [
+          21,
+          17
+        ],
+        [
+          1,
+          84
+        ]
+      ]
+    }
+  },
+  "baselines": {
+    "Selalu 'Disetujui' (kelas mayoritas)": {
+      "accuracy": 0.6911,
+      "f1_macro": 0.4087,
+      "roc_auc": 0.5,
+      "per_class": {
+        "Ditolak (N)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 38
+        },
+        "Disetujui (Y)": {
+          "precision": 0.6911,
+          "recall": 1.0,
+          "f1": 0.8173,
+          "support": 85
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Ditolak (N)",
+          "Disetujui (Y)"
+        ],
+        "matrix": [
+          [
+            0,
+            38
+          ],
+          [
+            0,
+            85
+          ]
+        ]
+      }
+    },
+    "Aturan: disetujui jika Credit_History = 1": {
+      "accuracy": 0.8537,
+      "f1_macro": 0.8016,
+      "roc_auc": 0.7704,
+      "per_class": {
+        "Ditolak (N)": {
+          "precision": 0.9545,
+          "recall": 0.5526,
+          "f1": 0.7,
+          "support": 38
+        },
+        "Disetujui (Y)": {
+          "precision": 0.8317,
+          "recall": 0.9882,
+          "f1": 0.9032,
+          "support": 85
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Ditolak (N)",
+          "Disetujui (Y)"
+        ],
+        "matrix": [
+          [
+            21,
+            17
+          ],
+          [
+            1,
+            84
+          ]
+        ]
+      }
+    }
+  },
+  "top_features": [
+    {
+      "feature": "Credit_History",
+      "label": "riwayat kredit",
+      "importance": 3.1483,
+      "direction": "menaikkan peluang disetujui"
+    },
+    {
+      "feature": "Property_Area_Semiurban",
+      "label": "lokasi properti",
+      "importance": 0.4627,
+      "direction": "menaikkan peluang disetujui"
+    },
+    {
+      "feature": "Property_Area_Rural",
+      "label": "lokasi properti",
+      "importance": 0.293,
+      "direction": "menurunkan peluang disetujui"
+    },
+    {
+      "feature": "Married_Yes",
+      "label": "status pernikahan",
+      "importance": 0.2207,
+      "direction": "menaikkan peluang disetujui"
+    },
+    {
+      "feature": "Married_No",
+      "label": "status pernikahan",
+      "importance": 0.2204,
+      "direction": "menurunkan peluang disetujui"
+    },
+    {
+      "feature": "Education_Graduate",
+      "label": "pendidikan",
+      "importance": 0.1977,
+      "direction": "menaikkan peluang disetujui"
+    },
+    {
+      "feature": "Education_Not Graduate",
+      "label": "pendidikan",
+      "importance": 0.1973,
+      "direction": "menurunkan peluang disetujui"
+    },
+    {
+      "feature": "Installment_to_Income",
+      "label": "rasio cicilan terhadap pendapatan",
+      "importance": 0.1787,
+      "direction": "menurunkan peluang disetujui"
+    }
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "scikit_learn": "1.5.2",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  }
+}

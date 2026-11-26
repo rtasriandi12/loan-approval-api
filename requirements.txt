@@ -1,0 +1,24 @@
+# Loan Approval Predictor API - daftar library
+# Pasang di dalam virtual environment:  pip install -r requirements.txt
+# Disarankan Python 3.10 - 3.12 (sesuai panduan kursus)
+
+# --- API ---
+fastapi>=0.115,<1.0
+uvicorn>=0.30
+python-dotenv>=1.0
+
+# --- Model & data ---
+# scikit-learn DIKUNCI ke satu versi (sama dengan materi Sesi 15): file model .pkl hanya
+# dijamin bisa di-load ulang dengan versi yang sama persis seperti saat training.
+scikit-learn==1.5.2
+scipy>=1.11,<1.16
+pandas>=2.2,<3
+numpy>=1.26,<2.3
+joblib>=1.4
+
+# --- LLM (Gemini API, Sesi 13) ---
+google-genai>=1.0
+
+# --- Front-end & skrip bantu (opsional) ---
+streamlit>=1.40
+requests>=2.31
